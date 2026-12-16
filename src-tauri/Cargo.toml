@@ -1,0 +1,47 @@
+[package]
+name = "sublocalizer"
+version = "1.0.0"
+description = "SubLocalizer - Tradutor e localizador de legendas para pt-BR"
+authors = ["Heitor Boracine"]
+edition = "2021"
+
+[lib]
+name = "sublocalizer_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri               = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+tauri-plugin-dialog = "2"
+serde               = { version = "1", features = ["derive"] }
+serde_json          = { version = "1" }
+tokio               = { version = "1", features = ["full"] }
+reqwest             = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "charset", "http2"] }
+regex               = "1"
+encoding_rs         = "0.8"
+chardetng           = "0.1"
+sha2                = "0.10"
+thiserror           = "2"
+# Data local do usuario. O registro de consumo diario precisa virar a meia-noite DELE,
+# nao a do UTC — senao o contador zeraria as 21h no horario de Brasilia.
+chrono              = { version = "0.4", default-features = false, features = ["clock", "std"] }
+# Leitura de legendas dentro de arquivos compactados (sites de legenda entregam quase
+# sempre zipado). zip e sevenz-rust são Rust puro; unrar compila a biblioteca oficial
+# em C junto, porque não existe implementação de RAR em Rust puro.
+zip                 = { version = "2", default-features = false, features = ["deflate", "bzip2", "zstd"] }
+sevenz-rust         = "0.6"
+unrar               = "0.5"
+
+[dev-dependencies]
+# Só os testes precisam CRIAR um .7z; o app apenas lê. Como dependência de
+# desenvolvimento, o recurso de compressão não entra no binário distribuído.
+sevenz-rust = { version = "0.6", features = ["compress"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

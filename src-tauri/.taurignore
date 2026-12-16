@@ -1,0 +1,11 @@
+# Caminhos que o observador do `tauri dev` deve ignorar.
+#
+# Sem isto, traduzir uma legenda que esteja dentro de `src-tauri/` (as fixtures de teste,
+# por exemplo) grava o arquivo de saída aqui dentro, o observador enxerga um arquivo novo
+# e reinicia o app no exato momento em que a tradução termina — some o log e o arquivo
+# selecionado, e parece que o programa fechou sozinho.
+tests/
+
+# Legendas geradas, caso alguma seja escrita aqui por engano.
+*.pt-br.*
+*.subloc-progress.json

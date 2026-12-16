@@ -1,0 +1,17 @@
+WEBVTT - Episódio piloto
+
+NOTE
+Este bloco de nota não pode ser traduzido nem perdido.
+
+STYLE
+::cue {
+  color: yellow;
+}
+
+cue-1
+00:00:01.000 --> 00:00:03.500 line:90% align:middle
+<v Narrator>Once upon a time...</v>
+
+00:00:04.000 --> 00:00:06.000
+<i>Two lines</i>
+of dialogue here.
